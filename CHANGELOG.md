@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/square/luks2crypt/compare/v0.8.1...v0.9.0) (2026-12-04)
+
+
+### Features
+
+* disable caching for release workflow steps ([#241](https://github.com/square/luks2crypt/issues/241)) ([f0b0425](https://github.com/square/luks2crypt/commit/f0b04256464da3d03bc0c10f9a49db9ed01b292e))
+
 ## [0.8.1](https://github.com/square/luks2crypt/compare/v0.8.0...v0.8.1) (2026-07-28)
 
 
