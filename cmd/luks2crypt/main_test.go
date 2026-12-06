@@ -9,6 +9,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"strings"
 	"testing"
 )
 
@@ -34,5 +35,24 @@ func TestMain(t *testing.T) {
 				t.Errorf("error when calling run: %v", err)
 			}
 		})
+	}
+}
+
+// TestVersionOutput asserts that the version output is exactly three lines:
+// version, commit, and build date.
+func TestVersionOutput(t *testing.T) {
+	got := versionOutput()
+	lines := strings.Split(got, "\n")
+	if len(lines) != 3 {
+		t.Fatalf("versionOutput() = %q, want 3 lines", got)
+	}
+	if want := "version: " + version; lines[0] != want {
+		t.Errorf("versionOutput() line 1 = %q, want %q", lines[0], want)
+	}
+	if want := "commit: " + commit; lines[1] != want {
+		t.Errorf("versionOutput() line 2 = %q, want %q", lines[1], want)
+	}
+	if want := "built at: " + date; lines[2] != want {
+		t.Errorf("versionOutput() line 3 = %q, want %q", lines[2], want)
 	}
 }

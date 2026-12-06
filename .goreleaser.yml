@@ -7,6 +7,8 @@ builds:
   - env:
       - CGO_ENABLED=1
     main: ./cmd/luks2crypt
+    ldflags:
+      - -s -w -X main.version={{.Version}} -X main.commit={{.Commit}} -X main.date={{.Date}}
     goos:
       - linux
     goarch:
