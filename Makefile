@@ -1,4 +1,6 @@
 VERSION := $(shell git describe --tags)
+COMMIT := $(shell git rev-parse --short HEAD)
+DATE := $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
 
 BINPATH := ./bin
 
@@ -13,7 +15,7 @@ MOCKSERVER_NAME := cryptservermock
 
 VAGRANTCMD := vagrant
 
-LDFLAGS=-ldflags "-X main.VERSION=$(VERSION)"
+LDFLAGS=-ldflags "-X main.version=$(VERSION) -X main.commit=$(COMMIT) -X main.date=$(DATE)"
 
 all: test build
 
