@@ -18,9 +18,11 @@ import (
 )
 
 var (
-	// version set during build
-	// go build -ldflags "-X main.version=1.2.3"
+	// version, commit, and date are set during build
+	// go build -ldflags "-X main.version=1.2.3 -X main.commit=deadbeef -X main.date=2026-12-06T00:00:00Z"
 	version = "0.0.1"
+	commit  = "none"
+	date    = "unknown"
 )
 
 // run setups up cli arg handling and executes luks2crypt
@@ -64,9 +66,14 @@ func run(args []string) error {
 	return app.Run(args)
 }
 
+// versionOutput returns the version, commit, and build date, one per line.
+func versionOutput() string {
+	return fmt.Sprintf("version: %s\ncommit: %s\nbuilt at: %s", version, commit, date)
+}
+
 // optVersion returns the application version. Typically, this is the git sha
 func optVersion(c *cli.Context) error {
-	fmt.Println(version)
+	fmt.Println(versionOutput())
 	return nil
 }
 
